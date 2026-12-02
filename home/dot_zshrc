@@ -54,3 +54,8 @@ export GPG_TTY=$(tty)
 
 # Init starship prompt **keep at the end**
 eval "$(starship init zsh)"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/clementvtrd/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions

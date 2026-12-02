@@ -3,21 +3,6 @@
   "permissions": {
     "allow": [
       "Bash(find *)",
-      "Bash(gh issue view *)",
-      "Bash(gh label *)",
-      "Bash(gh pr view *)",
-      "Bash(git add *)",
-      "Bash(git diff *)",
-      "Bash(git diff)",
-      "Bash(git grep *)",
-      "Bash(git grep)",
-      "Bash(git log *)",
-      "Bash(git log)",
-      "Bash(git rev-parse *)",
-      "Bash(git show *)",
-      "Bash(git show)",
-      "Bash(git status *)",
-      "Bash(git status)",
       "Bash(grep *)",
       "Bash(ls *)",
       "Bash(make *)",
@@ -25,6 +10,7 @@
       "Bash(wc *)"
     ],
     "deny": [
+      "Bash(git *)",
       "Edit(.env.*)",
       "Edit(.env)",
       "Edit(*.env)",
@@ -37,8 +23,6 @@
       "Read(.git/**)"
     ],
     "ask": [
-      "Bash(git commit *)",
-      "Bash(git push)",
       "Edit(Makefile)",
       "Edit(Taskfile.yml)"
     ]

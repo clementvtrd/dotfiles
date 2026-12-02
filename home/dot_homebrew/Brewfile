@@ -3,7 +3,6 @@ tap "symfony-cli/tap"
 cask "android-studio", args: { appdir: "~/Applications" }
 cask "visual-studio-code", args: { appdir: "~/Applications" }
 cask "iterm2", args: { appdir: "~/Applications" }
-cask "bettercmdtab", args: { appdir: "~/Applications" }
 
 ## Core
 brew "git"
@@ -43,8 +42,6 @@ brew "tree-sitter-cli"
 ## Shell
 brew "powerlevel10k"
 brew "bat"
-# Replacement for Docker Desktop
-cask "orbstack"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Cross-shell prompt for astronauts
