@@ -1,8 +1,18 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "GIT_CONFIG_COUNT": "3",
+    "GIT_CONFIG_KEY_0": "gpg.format",
+    "GIT_CONFIG_VALUE_0": "openpgp",
+    "GIT_CONFIG_KEY_1": "gpg.program",
+    "GIT_CONFIG_VALUE_1": "/Users/clementvtrd/.claude/bin/gpg-cached-only",
+    "GIT_CONFIG_KEY_2": "commit.gpgSign",
+    "GIT_CONFIG_VALUE_2": "true"
+  },
   "permissions": {
     "allow": [
       "Bash(find *)",
+      "Bash(git *)",
       "Bash(grep *)",
       "Bash(ls *)",
       "Bash(make *)",
@@ -10,7 +20,14 @@
       "Bash(wc *)"
     ],
     "deny": [
-      "Bash(git *)",
+      "Bash(git -c *)",
+      "Bash(git --config-env*)",
+      "Bash(git --exec-path*)",
+      "Bash(git commit-tree *)",
+      "Bash(git fast-import *)",
+      "Bash(git filter-branch *)",
+      "Bash(git filter-repo *)",
+      "Bash(git * --no-gpg-sign*)",
       "Edit(.env.*)",
       "Edit(.env)",
       "Edit(*.env)",
@@ -23,12 +40,25 @@
       "Read(.git/**)"
     ],
     "ask": [
+      "Bash(git push *)",
       "Edit(Makefile)",
       "Edit(Taskfile.yml)"
     ]
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/git-guard\""
+          }
+        ]
+      }
+    ]
+  },
   "model": "opus[1m]",
-  "disableSkillShellExecution": true,
   "enabledPlugins": {
     "php-lsp@claude-plugins-official": true,
     "stripe@anthropic-plugin-directory": true
