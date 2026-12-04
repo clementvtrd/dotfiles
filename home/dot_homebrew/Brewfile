@@ -1,4 +1,5 @@
 tap "symfony-cli/tap"
+tap "docker/tap"
 
 cask "android-studio", args: { appdir: "~/Applications" }
 cask "visual-studio-code", args: { appdir: "~/Applications" }
@@ -25,6 +26,8 @@ brew "yq"
 brew "jq"
 brew "symfony-cli/tap/symfony-cli"
 cask "ngrok"
+# Docker AI Sandboxes CLI: run coding agents in isolated microVMs
+cask "docker/tap/sbx"
 
 ## React Native
 cask "zulu@17"

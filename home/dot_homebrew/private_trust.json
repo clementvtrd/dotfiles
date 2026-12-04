@@ -1,6 +1,7 @@
 {
   "trustedcasks": [],
   "trustedtaps": [
+    "docker/tap",
     "symfony-cli/tap"
   ],
   "trustedformulae": [
